@@ -1,0 +1,13 @@
+DELIMITER //
+CREATE FUNCTION COMPARE_TWO_NUMBERS(a INT, b INT) RETURNS VARCHAR(40)
+DETERMINISTIC
+BEGIN
+    IF a < b THEN
+        RETURN CONCAT(a, ' < ', b);
+    ELSEIF a > b THEN
+        RETURN CONCAT(a, ' > ', b);
+    ELSE
+        RETURN CONCAT(a, ' = ', b);
+    END IF;
+END //
+DELIMITER ;
